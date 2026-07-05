@@ -1,0 +1,145 @@
+* {
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}
+
+.section1 {
+    height: 100vh;
+    width: 100vw;
+    background-color: teal;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   flex-direction: column;
+   gap: 10px;
+   position: relative;
+}
+.section1 img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    position: absolute;
+}
+
+.navbar {
+    height: 10%;
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 0%;
+    color: rgb(114, 85, 39);
+}
+.navbar h1 span {
+    background-image: linear-gradient(to right, #4b0303 0%,#9D4E19 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+}
+
+.navbar h1 {
+    font-size: 40px;
+}
+
+.score {
+    height: 15%;
+    width: 55%;
+    display: flex;
+    gap: 3px;
+    border-radius: 20px;
+    position: absolute;
+    top: 12%;
+    color: whitesmoke;
+    background-color:#B28253;
+}
+
+.score h1 {
+    font-size: 35px;
+}
+
+.score h3{
+    font-size: 25px;
+}
+
+.moves {
+    height: 100%;
+    width: 33%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.pairs {
+    height: 100%;
+    width: 33%;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.time {
+    height: 100%;
+    width: 33%;
+     display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+.memory {
+    height: 70%;
+    width: 60%;
+    display: flex;
+    flex-wrap: wrap;
+    position: absolute;
+    top: 30%;
+    left: 21.6%;
+}
+
+.match {
+    height: 100px;
+    width: 100px;
+   margin: 1.5%;
+    border: 2px solid black;
+    background-image: url(https://i.pinimg.com/736x/c3/37/3c/c3373cb39cba20ad8c3168a66ecaffd6.jpg);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 10px;
+    transition: all ease 0.5s;
+}
+
+.restart {
+    height: 10%;
+    width: 15%;
+    position: absolute;
+    top: 87%;
+    left: 82%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+}
+
+.restart button {
+    height: 70%;
+    width: 70%;
+    border-radius: 10px;
+    font-size: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background-image:  linear-gradient(to left,  #4b0303 0%,#9D4E19  100%);
+    color: whitesmoke; 
+}
