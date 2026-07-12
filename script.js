@@ -1,23 +1,38 @@
 let timer = document.querySelector(".time h1");
-let start = document.querySelector(".restart button")
-let count = 30;
+let start = document.querySelector(".wrapper button")
+let count = 10;
 let stop;
 
+let wrapper = document.querySelector(".wrapper");
+let section1 = document.querySelector("section1");
+
+
+
 start.addEventListener("click", () => {
-    if (stop) return; // already running
+     setTimeout(() => {
+          wrapper.style.visibility = "hidden";
+           if (stop) return; // already running
 
     stop = setInterval(() => {
         timer.innerHTML = count;
 
+        if(count <= 5){
+          timer.style.color = "red"
+        }
         if (count <= 0) {
             clearInterval(stop);
+             timer.innerHTML = "Time's up";
+             timer.style.fontSize = "25px"
             stop = null;
-            timer.style.color = "red"
+            
             return;
         }
 
         count--;
     }, 1000);
+
+     }, 0);
+   
 });
 
 let moves = document.querySelector(".moves h1");
@@ -469,3 +484,4 @@ m18.addEventListener("click", () => {
          flag6 = true
     }
 })
+
