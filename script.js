@@ -10,7 +10,7 @@ let section1 = document.querySelector("section1");
 
 start.addEventListener("click", () => {
      setTimeout(() => {
-          wrapper.style.visibility = "hidden";
+          wrapper.style.top = "-100%";
            if (stop) return; // already running
 
     stop = setInterval(() => {
@@ -485,3 +485,59 @@ m18.addEventListener("click", () => {
     }
 })
 
+
+let firstCard = null;
+let secondCard = null;
+let lockBoard = false;
+
+const cards = document.querySelectorAll(".match");
+
+cards.forEach(card => {
+    card.addEventListener("click", flipCard);
+});
+
+function flipCard() {
+    if (lockBoard || this === firstCard) return;
+
+    this.classList.add("flipped");
+
+    if (!firstCard) {
+        firstCard = this;
+        return;
+    }
+
+    secondCard = this;
+    lockBoard = true;
+
+    checkMatch();
+}
+
+function checkMatch() {
+    const isMatch = firstCard.dataset.id === secondCard.dataset.id;
+
+    if (isMatch) {
+        disableCards();
+    } else {
+        unflipCards();
+    }
+}
+
+function disableCards() {
+    firstCard.removeEventListener("click", flipCard);
+    secondCard.removeEventListener("click", flipCard);
+    resetBoard();
+}
+
+function unflipCards() {
+    setTimeout(() => {
+        firstCard.classList.remove("flipped");
+        secondCard.classList.remove("flipped");
+        resetBoard();
+    }, 1000);
+}
+
+function resetBoard() {
+    firstCard = null;
+    secondCard = null;
+    lockBoard = false;
+}

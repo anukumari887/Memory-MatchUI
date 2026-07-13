@@ -42,16 +42,26 @@ html, body {
     justify-content: center;
     gap: 100px;
     top: 0%;
-    z-index: 99999;
+    z-index: 99;
+    transition: all ease-in-out 1s;
+}
+.wrapper img {
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
 }
 
 .wrapper h1 {
     font-size: 80px;
+    z-index: 9999;
 }
 .wrapper button {
     height: 60px;
     width: 120px;
     border-radius: 15px;
+    z-index: 9999;
+    background-color: black;
+    color: white;
 }
 .navbar {
     height: 10%;
